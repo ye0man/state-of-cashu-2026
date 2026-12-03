@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of Cashu — 1 Jan–3 Dec 2026</title>
+<style>
+  :root{
+    --bg:#0a0e16; --card:#121a27; --line:#1f2a3b; --line2:#2a374c;
+    --text:#e7ecf4; --muted:#8d9ab0; --dim:#5d6a80;
+    --nutshell:#f2b544; --cdk:#ff6b4a; --ts:#4aa8ff; --coco:#a283ff; --numo:#3ddc97; --wallet:#ff5fa2; --nuts:#c9d3e3;
+    --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);
+    font:17.5px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  .stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+    transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center center}
+  .slide{display:none;position:relative;width:1280px;height:720px;padding:54px 76px 58px;flex-direction:column}
+  .slide.active{display:flex}
+  .foot{position:absolute;left:76px;right:76px;bottom:18px;display:flex;justify-content:space-between;
+    font:12px var(--mono);color:var(--dim)}
+  h1{font-family:var(--serif);font-size:64px;line-height:1.04;letter-spacing:.005em;margin:0 0 14px;font-weight:600}
+  h2{font-family:var(--serif);font-size:36px;letter-spacing:.005em;margin:0 0 10px;line-height:1.16;font-weight:600}
+  h3{font-family:var(--serif);font-size:19px;margin:0 0 6px;letter-spacing:.005em;font-weight:600}
+  .k{font-size:18px;color:#c3cddc;margin:0 0 22px;max-width:1060px}
+  p{margin:0 0 10px;color:#c3cddc;font-size:16px}
+  .small{font-size:13.5px;color:var(--muted)}
+  .cap{font-size:13px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+  .mono{font-family:var(--mono)}
+  .d{color:var(--dim);font-size:12px;font-family:var(--mono)}
+  b{color:var(--text)}
+  code{font-family:var(--mono);font-size:.92em;background:#16202f;padding:1px 4px;border-radius:2px;color:#cfe0f5}
+  a{color:#7cc0ff;text-decoration:none;border-bottom:1px solid rgba(124,192,255,.3);cursor:pointer;transition:border-color .12s}
+  a:hover{border-bottom-color:#7cc0ff}
+  h3 a,.nut a,.stat a{color:inherit;border-bottom:none}
+  h3 a:hover{text-decoration:underline;text-underline-offset:3px}
+  a.st{border-bottom:none}
+  a.st:hover{text-decoration:underline;text-underline-offset:2px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  .cols-5-7{display:grid;grid-template-columns:5fr 7fr;gap:30px}
+  .grow{flex:1;min-height:0}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;margin:6px 0 28px}
+  .stat b{display:block;font:600 42px/1.05 var(--serif);letter-spacing:0}
+  .stat span{display:block;color:var(--muted);font-size:13.5px;line-height:1.42;margin-top:6px}
+  .stat3{display:grid;grid-template-columns:repeat(3,170px);gap:34px;margin:14px 0 20px}
+  .stat3 b{display:block;font:600 40px/1 var(--serif);letter-spacing:0}
+  .stat3 span{display:block;color:var(--muted);font-size:13.5px;margin-top:5px}
+  ul.plain{list-style:none;margin:0;padding:0}
+  ul.plain li{padding:4px 0;font-size:16px;color:#c3cddc}
+  .blocklabel{font-family:var(--serif);font-size:15px;color:var(--muted);margin:0 0 10px;font-style:italic}
+  .nuts{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin-top:10px}
+  .nut{padding:16px 0 0;border-top:1px solid var(--line2)}
+  .nut b{font:600 24px var(--mono);color:var(--text);display:block}
+  .nut div{font-weight:600;font-size:17px;margin-top:8px;line-height:1.3}
+  .nut small{color:var(--muted);display:block;margin-top:10px;font-size:14px;line-height:1.45}
+  .areas{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  .area{padding:15px 0;border-bottom:1px solid var(--line)}
+  .area b{font-size:15.5px}
+  .area p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+  .props{columns:3;column-gap:38px;margin-top:8px}
+  .props div{break-inside:avoid;padding:5px 0;font-size:14.5px;color:#c3cddc;line-height:1.42}
+  .note{margin:18px 0 0;font-size:15px;color:#c3cddc}
+  .note .lead{color:var(--text);font-weight:650}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px}
+  td.num,th.num{text-align:right}
+  td.f b{display:block;font-size:14.5px}
+  td.f span{color:var(--muted);font-size:12px}
+  .st{font-family:var(--mono);font-size:12.5px;color:var(--text)}
+  .st.pend{color:var(--muted)}
+  .na{color:var(--dim)}
+  .rel{list-style:none;margin:8px 0 0;padding:0}
+  .rel li{margin:7px 0;font-size:14px;color:#c3cddc;line-height:1.48}
+  .release-table{font-size:13px;line-height:1.35}
+  .release-table th,.release-table td{padding:7px 8px}
+  .release-table th{font-size:11.5px}
+  .release-table td.f b{font-size:13px}
+  .release-table td.f span{font-size:10.5px}
+  .release-table .st{font-size:11.5px;white-space:nowrap}
+  .release-table td.num{font:600 19px var(--serif)}
+  .st.exp{color:#d9b8ff}
+  .adoption{font-size:13px;line-height:1.35}
+  .adoption th,.adoption td{padding:7px 8px}
+  .adoption td.f b{font-size:13px}
+  .adoption td.f span{font-size:11px}
+  .adoption .st{font-size:11.5px}
+  ol.watch{margin:8px 0 0;padding-left:24px}
+  ol.watch li{margin:13px 0;font-size:16.5px;color:#c3cddc}
+  .legend{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--muted);margin:0 0 8px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+  svg{display:block;width:100%;height:auto;overflow:visible}
+  svg text{font-family:var(--sans)}
+  svg a{text-decoration:none}
+  .title-sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:27px;color:#b9c4d4;margin:0 0 32px}
+  .title-meta{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:2;margin:0}
+  .title-rule{width:100%;height:1px;background:var(--line);margin:0 0 26px}
+  .center{justify-content:center}
+  @media print{
+    html,body{overflow:visible;height:auto}
+    .stage{position:static;transform:none;width:1280px;height:auto}
+    .slide{display:flex !important;page-break-after:always;break-after:page}
+    @page{size:1280px 720px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+<!-- 1 · TITLE -->
+<section class="slide center">
+  <h1>State of Cashu</h1>
+  <div class="title-sub">2026 so far</div>
+  <div class="title-rule"></div>
+  <p class="title-meta">3 Dec 2026</p>
+  <p class="title-meta"><a href="https://github.com/cashubtc/nuts" target="_blank" rel="noopener">nuts</a> · <a href="https://github.com/cashubtc/cdk" target="_blank" rel="noopener">cdk</a> · <a href="https://github.com/cashubtc/nutshell" target="_blank" rel="noopener">nutshell</a> · <a href="https://github.com/cashubtc/cashu-ts" target="_blank" rel="noopener">cashu-ts</a> · <a href="https://github.com/cashubtc/coco" target="_blank" rel="noopener">coco</a> · <a href="https://github.com/cashubtc/Numo" target="_blank" rel="noopener">Numo</a> · <a href="https://github.com/cashubtc/wallet" target="_blank" rel="noopener">wallet</a> · <a href="https://github.com/cashubtc/orchard" target="_blank" rel="noopener">orchard</a></p>
+</section>
+
+<!-- 2 · TOTALS -->
+<section class="slide">
+  <h2>Totals</h2>
+  <p class="k">1 Jan – 3 Dec 2026.</p>
+  <div class="stats">
+    <div class="stat"><b><a href="https://github.com/search?q=org%3Acashubtc+is%3Apr+is%3Amerged+merged%3A2026-01-01T00%3A00%3A00Z..2026-12-03T23%3A59%3A59Z&amp;type=pullrequests" target="_blank" rel="noopener">3,589</a></b><span>pull requests merged across the cashubtc org</span></div>
+    <div class="stat"><b>90</b><span>unique contributors with landed PRs (bots filtered)</span></div>
+    <div class="stat"><b>208</b><span>releases across core repos and apps (119 stable)</span></div>
+    <div class="stat"><b>5</b><span>new NUTs activated (26 → 30)</span></div>
+    <div class="stat"><b>58</b><span>open NUT PRs (28 opened in November)</span></div>
+    <div class="stat"><b>37.2%</b><span>of non-test online mints run cdk-mintd (16 of 43)</span></div>
+  </div>
+  <div class="blocklabel">Releases · year entry or first 2026 release → latest · releases between</div>
+  <table class="release-table">
+    <thead><tr><th>Repository</th><th>Entered 2026 / first 2026</th><th>Latest</th><th class="num">Between</th><th>Repository</th><th>Entered 2026 / first 2026</th><th>Latest</th><th class="num">Between</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="f"><b><a href="https://github.com/cashubtc/cashu-ts" target="_blank" rel="noopener">cashu-ts</a></b></td>
+        <td><a class="st" href="https://github.com/cashubtc/cashu-ts/releases/tag/v3.2.2" target="_blank" rel="noopener">v3.2.2</a> <span class="d">29 Dec ’25</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.14.1" target="_blank" rel="noopener">v4.14.1</a></b><span><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v5.0.0-rc.15" target="_blank" rel="noopener">v5 rc.15</a> · 1 Dec</span></td><td class="num">55</td>
+        <td class="f"><b><a href="https://github.com/cashubtc/coco" target="_blank" rel="noopener">coco</a></b></td>
+        <td><a class="st" href="https://github.com/cashubtc/coco/releases/tag/v1.RC35" target="_blank" rel="noopener">v1.RC35</a> <span class="d">15 Dec ’25</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/coco/releases/tag/v2.0.0" target="_blank" rel="noopener">v2.0.0</a></b><span>17 Aug</span></td><td class="num">26</td>
+      </tr>
+      <tr>
+        <td class="f"><b><a href="https://github.com/cashubtc/cdk" target="_blank" rel="noopener">cdk</a></b></td>
+        <td><a class="st" href="https://github.com/cashubtc/cdk/releases/tag/v0.14.2" target="_blank" rel="noopener">v0.14.2</a> <span class="d">5 Dec ’25</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.18.4" target="_blank" rel="noopener">v0.18.4</a></b><span>2 Dec</span></td><td class="num">34</td>
+        <td class="f"><b><a href="https://github.com/cashubtc/wallet" target="_blank" rel="noopener">wallet</a></b><span>first 2026</span></td>
+        <td><a class="st" href="https://github.com/cashubtc/wallet/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0</a> <span class="d">12 Jul</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/wallet/releases/tag/v1.0.2" target="_blank" rel="noopener">v1.0.2</a></b><span>3 Nov</span></td><td class="num">7</td>
+      </tr>
+      <tr>
+        <td class="f"><b><a href="https://github.com/cashubtc/orchard" target="_blank" rel="noopener">orchard</a></b></td>
+        <td><a class="st" href="https://github.com/cashubtc/orchard/releases/tag/v1.5.0" target="_blank" rel="noopener">v1.5.0</a> <span class="d">9 Dec ’25</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/orchard/releases/tag/v1.12.1" target="_blank" rel="noopener">v1.12.1</a></b><span>2 Nov</span></td><td class="num">13</td>
+        <td class="f"><b><a href="https://github.com/cashubtc/nutshell" target="_blank" rel="noopener">nutshell</a></b></td>
+        <td><a class="st" href="https://github.com/cashubtc/nutshell/releases/tag/0.18.2" target="_blank" rel="noopener">0.18.2</a> <span class="d">21 Nov ’25</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/nutshell/releases/tag/0.22.1" target="_blank" rel="noopener">0.22.1</a></b><span>3 Nov</span></td><td class="num">8</td>
+      </tr>
+      <tr>
+        <td class="f"><b><a href="https://github.com/cashubtc/Numo" target="_blank" rel="noopener">Numo</a></b></td>
+        <td><a class="st" href="https://github.com/cashubtc/Numo/releases/tag/v0.1.0-rc2" target="_blank" rel="noopener">v0.1.0-rc2</a> <span class="d">24 Dec ’25</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.11-rc2" target="_blank" rel="noopener">v1.11-rc2</a></b><span><a href="https://github.com/cashubtc/Numo/releases/tag/v1.10" target="_blank" rel="noopener">v1.10 stable</a> · 13 Nov</span></td><td class="num">44</td>
+        <td class="f"><b><a href="https://github.com/cashubtc/BTCNutServer" target="_blank" rel="noopener">BTCNutServer</a></b><span>first 2026</span></td>
+        <td><a class="st" href="https://github.com/cashubtc/BTCNutServer/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a> <span class="d">19 Apr</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/BTCNutServer/releases/tag/v1.0.1" target="_blank" rel="noopener">v1.0.1</a></b><span>21 Apr</span></td><td class="num">0</td>
+      </tr>
+      <tr>
+        <td class="f"><b><a href="https://github.com/cashubtc/cashu-for-woocommerce" target="_blank" rel="noopener">WooCommerce</a></b><span>first 2026</span></td>
+        <td><a class="st" href="https://github.com/cashubtc/cashu-for-woocommerce/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1.0</a> <span class="d">16 Jan</span></td>
+        <td class="f"><b><a href="https://github.com/cashubtc/cashu-for-woocommerce/releases/tag/v0.5.3" target="_blank" rel="noopener">v0.5.3</a></b><span>24 Nov</span></td><td class="num">9</td>
+        <td class="f"><b><a href="https://github.com/cashubtc/nuts" target="_blank" rel="noopener">nuts</a></b></td><td class="na">No releases</td><td class="na">Spec tracked by PRs</td><td class="num na">—</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="cap">Latest includes prereleases; parallel stable lines are shown where relevant. “Between” excludes both endpoints.</p>
+</section>
+
+<!-- 5 · NEW NUTS -->
+<section class="slide">
+  <h2>New NUTs</h2>
+  <p class="k">Five NUTs activated, 26 → 30. 71 NUT PRs merged in 2026 (67 to main); most tightened existing rules so implementations agree.</p>
+  <div class="nuts">
+    <div class="nut"><b><a href="https://github.com/cashubtc/nuts/blob/main/26.md" target="_blank" rel="noopener">NUT-26</a></b><div>Bech32m payment requests</div><small>Compact, QR-friendly encoding for NUT-18 requests</small></div>
+    <div class="nut"><b><a href="https://github.com/cashubtc/nuts/blob/main/27.md" target="_blank" rel="noopener">NUT-27</a></b><div>Nostr mint-list backups</div><small>Wallets restore their list of mints from Nostr</small></div>
+    <div class="nut"><b><a href="https://github.com/cashubtc/nuts/blob/main/28.md" target="_blank" rel="noopener">NUT-28</a></b><div>P2BK</div><small>ECDH pay-to-blinded-key for privacy-preserving locks</small></div>
+    <div class="nut"><b><a href="https://github.com/cashubtc/nuts/blob/main/29.md" target="_blank" rel="noopener">NUT-29</a></b><div>Batch minting</div><small>Mint several quotes in one request</small></div>
+    <div class="nut"><b><a href="https://github.com/cashubtc/nuts/blob/main/30.md" target="_blank" rel="noopener">NUT-30</a></b><div>On-chain payments</div><small>Mint and melt directly against Bitcoin L1</small></div>
+  </div>
+  <div class="stat3" style="margin-top:26px">
+    <div><b><a href="https://github.com/cashubtc/nuts/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-01-01T00%3A00%3A00Z..2026-12-03T23%3A59%3A59Z" target="_blank" rel="noopener">71</a></b><span>NUT PRs merged in 2026</span></div>
+    <div><b>21</b><span>open PRs proposing new NUTs (10 drafts)</span></div>
+    <div><b>37</b><span>open PRs revising existing NUTs (3 drafts)</span></div>
+  </div>
+</section>
+
+<!-- 13 · SPEC HARDENING -->
+<section class="slide">
+  <h2>Spec hardening</h2>
+  <p class="k">Of 71 merged NUT PRs, most tightened existing rules so implementations agree with each other.</p>
+  <div class="areas grow">
+    <div class="area"><b>Spending conditions</b><p>New P2PK/HTLC rules (<a href="https://github.com/cashubtc/nuts/pull/315" target="_blank" rel="noopener">#315</a>), a stricter NUT-11 (<a href="https://github.com/cashubtc/nuts/pull/358" target="_blank" rel="noopener">#358</a>), locktime equality (<a href="https://github.com/cashubtc/nuts/pull/440" target="_blank" rel="noopener">#440</a>); malformed key-only tags rejected (<a href="https://github.com/cashubtc/nuts/pull/474" target="_blank" rel="noopener">#474</a>)</p></div>
+    <div class="area"><b>Cryptography</b><p>Deterministic DLEQ nonces (<a href="https://github.com/cashubtc/nuts/pull/368" target="_blank" rel="noopener">#368</a>); DLEQ proofs must be complete (<a href="https://github.com/cashubtc/nuts/pull/444" target="_blank" rel="noopener">#444</a>); HMAC-only v2 recovery (<a href="https://github.com/cashubtc/nuts/pull/354" target="_blank" rel="noopener">#354</a>); P2BK slot indices bounded to 0–255 (<a href="https://github.com/cashubtc/nuts/pull/470" target="_blank" rel="noopener">#470</a>)</p></div>
+    <div class="area"><b>Keysets &amp; quotes</b><p>NUT-10 Nutroot secrets merged to the v3 branch (<a href="https://github.com/cashubtc/nuts/pull/421" target="_blank" rel="noopener">#421</a>); keyset metadata (<a href="https://github.com/cashubtc/nuts/pull/325" target="_blank" rel="noopener">#325</a>), keyset ID V2 (<a href="https://github.com/cashubtc/nuts/pull/182" target="_blank" rel="noopener">#182</a>), deterministic quote locking (<a href="https://github.com/cashubtc/nuts/pull/373" target="_blank" rel="noopener">#373</a>); blank-output signing defined across rotation (<a href="https://github.com/cashubtc/nuts/pull/436" target="_blank" rel="noopener">#436</a>)</p></div>
+    <div class="area"><b>Payments</b><p>Payment requests consolidated (<a href="https://github.com/cashubtc/nuts/pull/381" target="_blank" rel="noopener">#381</a>), <code>creqB</code> in HTTP 402 (<a href="https://github.com/cashubtc/nuts/pull/393" target="_blank" rel="noopener">#393</a>), BOLT12 quote amount (<a href="https://github.com/cashubtc/nuts/pull/448" target="_blank" rel="noopener">#448</a>); null request id/memo accepted as omitted (<a href="https://github.com/cashubtc/nuts/pull/497" target="_blank" rel="noopener">#497</a>)</p></div>
+    <div class="area"><b>Interop &amp; security</b><p>Unit consistency (<a href="https://github.com/cashubtc/nuts/pull/406" target="_blank" rel="noopener">#406</a>), UNSPENT defined (<a href="https://github.com/cashubtc/nuts/pull/424" target="_blank" rel="noopener">#424</a>), replay-protected quote-lookup signatures (<a href="https://github.com/cashubtc/nuts/pull/391" target="_blank" rel="noopener">#391</a>); cross-implementation <code>creqA</code> vectors corrected (<a href="https://github.com/cashubtc/nuts/pull/475" target="_blank" rel="noopener">#475</a>)</p></div>
+    <div class="area"><b>Governance</b><p>Expanded CONTRIBUTING review process (<a href="https://github.com/cashubtc/nuts/pull/398" target="_blank" rel="noopener">#398</a>), AGENTS.md for AI contributors (<a href="https://github.com/cashubtc/nuts/pull/357" target="_blank" rel="noopener">#357</a>)</p></div>
+  </div>
+  <div class="cols2" style="margin-top:22px">
+    <div class="area" style="border:0"><b>Net effect</b><p>Fewer ambiguous cases for implementers: deterministic nonces, explicit error states, normative unit handling and cross-language test vectors.</p></div>
+    <div class="area" style="border:0"><b>Largest open area</b><p>The consolidated v3 proposal (<a href="https://github.com/cashubtc/nuts/pull/443" target="_blank" rel="noopener">#443</a>): BLS/Nutroot, mixed v1/v2/v3 keysets and the pre-v3 <code>legacy/</code> split. #371 was closed as superseded; nothing v3 has activated on main.</p></div>
+  </div>
+</section>
+
+<!-- 6 · MINT LANDSCAPE -->
+<section class="slide">
+  <h2>Mint landscape</h2>
+  <div class="cols-5-7 grow">
+    <div>
+      <h3>Implementation share · 3 Dec</h3>
+      <svg id="donuts" viewBox="0 0 440 250"></svg>
+      <div class="legend" style="justify-content:center;margin-top:10px">
+        <span><i style="background:var(--nutshell)"></i>Nutshell</span>
+        <span><i style="background:var(--cdk)"></i>cdk-mintd</span>
+        <span><i style="background:#7d8aa1"></i>LekMint</span>
+        <span><i style="background:#59667b"></i>Unknown</span>
+      </div>
+      <h3 style="margin-top:24px">Switched to cdk-mintd</h3>
+      <table>
+        <tbody>
+          <tr><td class="f"><b><a href="https://mint.macadamia.cash" target="_blank" rel="noopener">macadamia Mint</a></b></td><td class="mono" style="text-align:right;white-space:nowrap;font-size:12.5px">8 Sep</td><td class="mono" style="font-size:12.5px">0.20.3 → 0.17.6</td></tr>
+          <tr><td class="f"><b><a href="https://mint.sovran.money" target="_blank" rel="noopener">Sovran</a></b></td><td class="mono" style="text-align:right;white-space:nowrap;font-size:12.5px">9 Sep</td><td class="mono" style="font-size:12.5px">0.20.3 → 0.18.0-rc.1</td></tr>
+          <tr><td class="f"><b><a href="https://mint.lnw.cash" target="_blank" rel="noopener">LNWCASH</a></b></td><td class="mono" style="text-align:right;white-space:nowrap;font-size:12.5px">31 Oct</td><td class="mono" style="font-size:12.5px">0.20.1 → 0.18.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h3>Online mints by implementation</h3>
+      <div class="legend">
+        <span><i style="background:var(--nutshell)"></i>Nutshell</span>
+        <span><i style="background:var(--cdk)"></i>cdk-mintd</span>
+        <span><i style="background:transparent;border:1.5px dashed #8d9ab0"></i>Online (all impls)</span>
+      </div>
+      <svg id="minttrend" viewBox="0 0 660 280"></svg>
+      <p class="cap">Daily raw-feed snapshots from the <a href="https://github.com/ye0man/cashu-war-room" target="_blank" rel="noopener">cashu-war-room archive</a> and <a href="https://ye0man.github.io/cashu-mint-directory/" target="_blank" rel="noopener">live directory</a>. Test flags appear from 16 Nov; the current donut excludes seven test listings. Offline records retain their last observed implementation; 22 have none and are Unknown. Hashu is also Unknown. Directory expansion on 16 Nov raised listed counts without evidence of new launches.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · MERGED PRS BY MONTH -->
+<section class="slide">
+  <h2>Merged PRs by month</h2>
+  <p class="k">November rebounded 48% to 471 merged PRs, matching July and just below September’s 482.</p>
+  <div class="legend">
+    <span><i style="background:var(--ts)"></i>PRs merged (left)</span>
+    <span><i style="background:var(--nutshell);border-radius:50%"></i>Releases (right)</span>
+  </div>
+  <svg id="monthly" viewBox="0 0 1000 400"></svg>
+  <p class="cap">All cashubtc repos for PRs; releases cover the nine core repos and apps (bindings nightlies excluded).</p>
+</section>
+
+<!-- 8 · OUTPUT BY REPO -->
+<section class="slide">
+  <h2>Output by repo</h2>
+  <p class="k">cashu-ts and cdk account for 53.6% of merged PRs. nuts has the fewest among the ten core spec, library and app repos.</p>
+  <div class="cols2 grow">
+    <div>
+      <h3>Merged PRs</h3>
+      <svg id="repos" viewBox="0 0 520 440"></svg>
+    </div>
+    <div>
+      <h3>2026 releases</h3>
+      <div class="legend">
+        <span><i style="background:var(--muted)"></i>Stable</span>
+        <span><i style="background:#2a374c"></i>Pre-release / RC</span>
+      </div>
+      <svg id="relcount" viewBox="0 0 520 295"></svg>
+      <p class="cap">cashu-ts maintains stable v4 alongside the v5 RC line; cdk ships frequent patches. Numo’s RC-heavy cadence accounts for most prereleases. nuts has no releases; spec work is tracked through merged PRs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · RELEASE TIMELINE -->
+<section class="slide">
+  <h2>Release timeline</h2>
+  <svg id="timeline" viewBox="0 0 1000 430"></svg>
+  <p class="cap">Only releases with a known date are plotted; cashu-ts shows majors and minor highlights only. Bindings nightlies are excluded.</p>
+</section>
+
+<!-- 10 · KEY RELEASES: MINTS AND LIBRARIES -->
+<section class="slide">
+  <h2>Key releases: mints and libraries</h2>
+  <p class="k">cdk 0.14 → 0.18.4, nutshell 0.18 → 0.22.1, cashu-ts v3 → v4.14.1 with v5 rc.15 in parallel.</p>
+  <div class="cols3 grow">
+    <div>
+      <h3 style="color:var(--cdk)"><a href="https://github.com/cashubtc/cdk" target="_blank" rel="noopener">cdk</a></h3>
+      <div class="mono small">v0.14.2 → v0.18.4</div>
+      <ul class="rel">
+        <li><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.15.0" target="_blank" rel="noopener">0.15</a></b> <span class="d">17 Feb</span> Wallet Saga crash recovery, two-phase melt, keyset V2 as default</li>
+        <li><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.16.0" target="_blank" rel="noopener">0.16</a></b> <span class="d">31 Mar</span> P2BK, batch minting, unified <code>WalletTrait</code></li>
+        <li><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.17.0" target="_blank" rel="noopener">0.17</a></b> <span class="d">12 Jun</span> On-chain payments (NUT-30) with a BDK backend; NWC service in 0.17.2–3</li>
+        <li><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.18.0" target="_blank" rel="noopener">0.18</a></b> <span class="d">2 Sep</span> Mint configuration in the database; deterministic NUT-12 nonces; animated QR</li>
+        <li><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.18.2" target="_blank" rel="noopener">0.18.2</a></b> <span class="d">14 Oct</span> Seed-based recovery of quote signing keys</li>
+        <li><b><a href="https://github.com/cashubtc/cdk/releases/tag/v0.18.4" target="_blank" rel="noopener">0.18.4</a></b> <span class="d">2 Dec</span> HTLC refund-path fixes, duplicate-tag rejection, melt change kept on the blank-output keyset</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--nutshell)"><a href="https://github.com/cashubtc/nutshell" target="_blank" rel="noopener">nutshell</a></h3>
+      <div class="mono small">0.18.2 → 0.22.1</div>
+      <ul class="rel">
+        <li><b><a href="https://github.com/cashubtc/nutshell/releases/tag/0.19.0" target="_blank" rel="noopener">0.19</a></b> <span class="d">13 Feb</span> Lightning addresses, built-in Tor, new P2PK rules, NUT-18 requests</li>
+        <li><b><a href="https://github.com/cashubtc/nutshell/releases/tag/0.20.1" target="_blank" rel="noopener">0.20.1</a></b> <span class="d">31 May</span> Batch minting, Bech32m payment requests, async melt, Redis Cluster</li>
+        <li><b><a href="https://github.com/cashubtc/nutshell/releases/tag/0.20.3" target="_blank" rel="noopener">0.20.3</a></b> <span class="d">22 Jul</span> P2BK, Spark L2 backend</li>
+        <li><b><a href="https://github.com/cashubtc/nutshell/releases/tag/0.21.0" target="_blank" rel="noopener">0.21</a></b> <span class="d">16 Sep</span> Security fixes, CLN <code>xpay</code>, LND self-payments</li>
+        <li><b><a href="https://github.com/cashubtc/nutshell/releases/tag/0.22.1" target="_blank" rel="noopener">0.22.1</a></b> <span class="d">3 Nov</span> BIP-39 mint seeds, richer NUT-18/26 requests, response caching without Redis</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--ts)"><a href="https://github.com/cashubtc/cashu-ts" target="_blank" rel="noopener">cashu-ts</a></h3>
+      <div class="mono small">v3.2.2 → v4.14.1 · v5.0.0-rc.15</div>
+      <ul class="rel">
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.0.0" target="_blank" rel="noopener">v4.0</a></b> <span class="d">14 Apr</span> bigint <code>Amount</code> everywhere, generic mint/melt, batch minting, ESM-only</li>
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.3.0" target="_blank" rel="noopener">v4.3</a></b> <span class="d">12 May</span> ~2× faster restore; deterministic DLEQ</li>
+        <li><b>v4.4–4.11</b> <code>AmountWithUnit</code>, experimental on-chain payments, five-minute default timeouts, socket recovery</li>
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.12.0" target="_blank" rel="noopener">v4.12</a></b> <span class="d">20 Oct</span> <code>verifyMintSignatures</code> ahead of v5; locktime and token-decode fixes</li>
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.13.0" target="_blank" rel="noopener">v4.13</a></b> <span class="d">27 Oct</span> NUT-18 payment request handling in v4</li>
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.13.1" target="_blank" rel="noopener">v4.13.1</a></b> <span class="d">10 Nov</span> Offline sends retain DLEQ proofs; locked inputs swap even for exact amounts; stricter requests</li>
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.14.0" target="_blank" rel="noopener">v4.14</a></b> <span class="d">25 Nov</span> Strict token/request/response validation, melt-target and preimage checks, legacy derivation collision detection</li>
+        <li><b><a href="https://github.com/cashubtc/cashu-ts/releases/tag/v4.14.1" target="_blank" rel="noopener">v4.14.1</a> · <a href="https://github.com/cashubtc/cashu-ts/releases/tag/v5.0.0-rc.15" target="_blank" rel="noopener">v5 rc.15</a></b> <span class="d">1 Dec</span> Indefinite-length CBOR decoding fixed; RC tightens witnesses and Nutroot script-path signing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · KEY RELEASES: APPLICATIONS -->
+<section class="slide">
+  <h2>Key releases: applications</h2>
+  <p class="k">coco v1 → v2, Numo v1.0 → v1.10 with v1.11-rc2 in parallel, wallet 0.1 → 1.0.2.</p>
+  <div class="cols3 grow">
+    <div>
+      <h3 style="color:var(--coco)"><a href="https://github.com/cashubtc/coco" target="_blank" rel="noopener">coco</a></h3>
+      <div class="mono small">v1.0 → v2.0</div>
+      <ul class="rel">
+        <li><b><a href="https://github.com/cashubtc/coco/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0</a></b> <span class="d">5 May</span> Stable core that works with any storage backend; adapters for SQLite, IndexedDB and Expo; React hooks</li>
+        <li><b><a href="https://github.com/cashubtc/coco/releases/tag/v2.0.0" target="_blank" rel="noopener">v2.0</a></b> <span class="d">17 Aug</span> More payment types, more reliable wallet state, cleaner plugin and adapter APIs</li>
+      </ul>
+      <p class="cap">No release since v2.0; 260 merged PRs on the year. Batch-minting work on master remains unreleased.</p>
+    </div>
+    <div>
+      <h3 style="color:var(--numo)"><a href="https://github.com/cashubtc/Numo" target="_blank" rel="noopener">Numo</a></h3>
+      <div class="mono small">v1.0 → v1.10 · v1.11-rc2</div>
+      <ul class="rel">
+        <li><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.0" target="_blank" rel="noopener">v1.0</a></b> <span class="d">23 Feb</span> First stable tap-to-pay point-of-sale release</li>
+        <li><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.7" target="_blank" rel="noopener">v1.7</a></b> <span class="d">11 Jun</span> BTCPay Server integration (Greenfield API, inventory sync, NUT-18)</li>
+        <li><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.9" target="_blank" rel="noopener">v1.9</a></b> <span class="d">21 Sep</span> Material 3 redesign, Nostr mint discovery, animated QR</li>
+        <li><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.10-rc1" target="_blank" rel="noopener">v1.10-rc1</a></b> <span class="d">15 Oct</span> Offline mode, Arkoor checkout alongside Lightning, signed in-app updates</li>
+        <li><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.10" target="_blank" rel="noopener">v1.10</a></b> <span class="d">13 Nov</span> Stable Arkoor/unified QR checkout, signed updates, offline status and pending-payment recovery; new charges still require internet</li>
+        <li><b><a href="https://github.com/cashubtc/Numo/releases/tag/v1.11-rc2" target="_blank" rel="noopener">v1.11-rc2</a></b> <span class="d">30 Nov</span> QR-first checkout redesign and Stripe Tap to Pay fixes</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color:var(--wallet)"><a href="https://github.com/cashubtc/wallet" target="_blank" rel="noopener">native wallet</a></h3>
+      <div class="mono small">v0.1.0 → v1.0.2</div>
+      <ul class="rel">
+        <li><b>New repo</b> <span class="d">27 Feb</span> Native iOS/Android app built on a CDK core</li>
+        <li><b><a href="https://github.com/cashubtc/wallet/releases/tag/v0.1.0" target="_blank" rel="noopener">v0.1</a></b> <span class="d">12 Jul</span> First release; BOLT12 receive on Android</li>
+        <li><b><a href="https://github.com/cashubtc/wallet/releases/tag/v0.3.1" target="_blank" rel="noopener">v0.3.1</a></b> <span class="d">10 Sep</span> Payments UX overhaul. The year's largest PR (+3,192 / −1,624 lines)</li>
+        <li><b><a href="https://github.com/cashubtc/wallet/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0</a></b> <span class="d">1 Oct</span> On-chain history and pending payments unified across iOS/Android</li>
+        <li><b><a href="https://github.com/cashubtc/wallet/releases/tag/v1.0.2" target="_blank" rel="noopener">v1.0.2</a></b> <span class="d">3 Nov</span> NFC reliability, Nostr request delivery, inter-mint transfers and on-chain recovery</li>
+      </ul>
+      <p class="cap">387 merged PRs; CDK bindings 0.18.3 in the current release.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · FEATURE ADOPTION -->
+<section class="slide">
+  <h2>Feature adoption</h2>
+  <p class="k" style="margin-bottom:14px">When and where features shipped.</p>
+  <table class="adoption">
+    <thead><tr><th style="width:29%">Feature</th><th><a href="https://github.com/cashubtc/nutshell" target="_blank" rel="noopener">nutshell</a></th><th><a href="https://github.com/cashubtc/cdk" target="_blank" rel="noopener">cdk</a></th><th><a href="https://github.com/cashubtc/cashu-ts" target="_blank" rel="noopener">cashu-ts</a></th><th>Apps</th></tr></thead>
+    <tbody id="matrix"></tbody>
+  </table>
+  <p class="cap"><span class="st">version</span> shipped · <span class="st exp">experimental / unreleased</span> · <span class="st pend">partial / open</span> · <span class="na">—</span> not recorded.</p>
+</section>
+
+<!-- 15 · OPEN PROPOSALS -->
+<section class="slide">
+  <h2>Open proposals</h2>
+  <p class="k">58 open NUT PRs, 13 of them drafts; 28 opened in November. A selection:</p>
+  <div class="props">
+    <div>Consolidated v3: BLS + Nutroot + legacy split <a href="https://github.com/cashubtc/nuts/pull/443" target="_blank" rel="noopener">#443</a></div>
+    <div>Transactions: one endpoint for swap/mint/melt <a href="https://github.com/cashubtc/nuts/pull/445" target="_blank" rel="noopener">#445</a></div>
+    <div>Compact spent-proof state filters <a href="https://github.com/cashubtc/nuts/pull/433" target="_blank" rel="noopener">#433</a></div>
+    <div>Custom-unit metadata <a href="https://github.com/cashubtc/nuts/pull/434" target="_blank" rel="noopener">#434</a></div>
+    <div>Keyset active windows <a href="https://github.com/cashubtc/nuts/pull/438" target="_blank" rel="noopener">#438</a></div>
+    <div>Signed mint responses <a href="https://github.com/cashubtc/nuts/pull/437" target="_blank" rel="noopener">#437</a></div>
+    <div>Signed mint info <a href="https://github.com/cashubtc/nuts/pull/416" target="_blank" rel="noopener">#416</a></div>
+    <div>In-band WebSocket auth <a href="https://github.com/cashubtc/nuts/pull/413" target="_blank" rel="noopener">#413</a></div>
+    <div>Bid/Ask liquidity pricing <a href="https://github.com/cashubtc/nuts/pull/450" target="_blank" rel="noopener">#450</a></div>
+    <div>Proof of Liabilities (SMST) <a href="https://github.com/cashubtc/nuts/pull/388" target="_blank" rel="noopener">#388</a></div>
+    <div>Mint delegation "Nimdolf" <a href="https://github.com/cashubtc/nuts/pull/390" target="_blank" rel="noopener">#390</a></div>
+    <div>Efficient wallet recovery <a href="https://github.com/cashubtc/nuts/pull/342" target="_blank" rel="noopener">#342</a></div>
+    <div>Payjoin <a href="https://github.com/cashubtc/nuts/pull/376" target="_blank" rel="noopener">#376</a></div>
+    <div>Atomic multi-asset exchange <a href="https://github.com/cashubtc/nuts/pull/410" target="_blank" rel="noopener">#410</a> <a href="https://github.com/cashubtc/nuts/pull/412" target="_blank" rel="noopener">#412</a></div>
+    <div>P2PK payer refund path <a href="https://github.com/cashubtc/nuts/pull/473" target="_blank" rel="noopener">#473</a></div>
+    <div>Demo-mint signal &amp; method network <a href="https://github.com/cashubtc/nuts/pull/496" target="_blank" rel="noopener">#496</a></div>
+    <div>Non-repeatable TLV tags <a href="https://github.com/cashubtc/nuts/pull/500" target="_blank" rel="noopener">#500</a></div>
+    <div>HTTP 402 token amount net of fees <a href="https://github.com/cashubtc/nuts/pull/498" target="_blank" rel="noopener">#498</a></div>
+    <div>Correct NUT-08 change inequality <a href="https://github.com/cashubtc/nuts/pull/499" target="_blank" rel="noopener">#499</a></div>
+    <div>Quote-lock HMAC derivation <a href="https://github.com/cashubtc/nuts/pull/495" target="_blank" rel="noopener">#495</a></div>
+    <div>Optional extra payment request <a href="https://github.com/cashubtc/nuts/pull/455" target="_blank" rel="noopener">#455</a></div>
+    <div>Fountain encoding for animated QR <a href="https://github.com/cashubtc/nuts/pull/456" target="_blank" rel="noopener">#456</a></div>
+    <div>Fixed txout quotes &amp; template leaf <a href="https://github.com/cashubtc/nuts/pull/457" target="_blank" rel="noopener">#457</a></div>
+    <div>Quote lookup by pubkey + pagination <a href="https://github.com/cashubtc/nuts/pull/459" target="_blank" rel="noopener">#459</a></div>
+    <div>Amount-independent restore lookup <a href="https://github.com/cashubtc/nuts/pull/460" target="_blank" rel="noopener">#460</a></div>
+    <div>Payment responses <a href="https://github.com/cashubtc/nuts/pull/462" target="_blank" rel="noopener">#462</a></div>
+    <div>Mint-rerandomized V2 swap outputs <a href="https://github.com/cashubtc/nuts/pull/463" target="_blank" rel="noopener">#463</a></div>
+    <div>Signing packages <a href="https://github.com/cashubtc/nuts/pull/464" target="_blank" rel="noopener">#464</a></div>
+  </div>
+  <div class="cols3" style="margin-top:20px">
+    <div class="area" style="border:0"><b>Payments</b><p>Transactions endpoint (#445), payment responses (#462), extra payment request (#455).</p></div>
+    <div class="area" style="border:0"><b>Recovery &amp; state</b><p>Efficient recovery (#342), amount-independent restore (#460), compact state filters (#433).</p></div>
+    <div class="area" style="border:0"><b>Mint operations</b><p>Signed info and responses (#416, #437), proof of liabilities (#388), keyset windows (#438).</p></div>
+  </div>
+  <p class="note"><span class="lead">NUT November.</span> The hackathon ran 1–27 Nov, with two sponsor allocations totaling 800k sats. In nuts, 28 PRs opened during the month: 19 remain open, six merged and three closed unmerged. Six specification PRs merged to main overall; no new numbered NUT activated (<a href="https://nutnovember.org" target="_blank" rel="noopener">nutnovember.org</a>).</p>
+</section>
+
+<!-- 20 · SOURCES AND CAVEATS -->
+<section class="slide">
+  <h2>Sources and caveats</h2>
+  <table>
+    <thead><tr><th style="width:34%">Source</th><th>What it covers</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://github.com/search?q=org%3Acashubtc+is%3Apr+is%3Amerged&amp;type=pullrequests" target="_blank" rel="noopener">GitHub API and search</a></td><td>PR counts, releases, contributors. Through 3 Dec 2026.</td></tr>
+      <tr><td><a href="https://github.com/ye0man/cashu-war-room" target="_blank" rel="noopener">ye0man/cashu-war-room</a></td><td>Daily mint snapshots, latest 3 Dec 2026.</td></tr>
+      <tr><td><a href="https://github.com/cashubtc/dev-calls" target="_blank" rel="noopener">cashubtc/dev-calls</a></td><td>Community calls 29–37.</td></tr>
+      <tr><td><a href="https://github.com/ye0man/cashu-mint-directory" target="_blank" rel="noopener">ye0man/cashu-mint-directory</a> · <a href="https://ye0man.github.io/cashu-mint-directory/" target="_blank" rel="noopener">live feed</a></td><td>Mint directory, daily history and online status.</td></tr>
+      <tr><td>npm · PyPI</td><td>Package release metadata.</td></tr>
+    </tbody>
+  </table>
+  <p class="cap"><b>Caveats.</b> PR counts are org-wide and filtered to <code>is:merged</code>; contributors exclude <code>dependabot</code>, <code>github-actions</code> and the <code>cdk-bot</code> release account. Releases cover nine core repos and apps (208 total, 119 stable); GitHub prerelease flags define stability, and CDK binding nightlies are excluded. The trend uses raw online records; the current donut covers live non-test mints. Online status is a single directory probe, not an uptime guarantee. Open NUT PRs are classified by whether their diff adds a specification document.</p>
+</section>
+
+</div>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+const C={nutshell:"#f2b544",cdk:"#ff6b4a",ts:"#4aa8ff",coco:"#a283ff",numo:"#3ddc97",wallet:"#ff5fa2",nuts:"#c9d3e3",
+         grid:"#1f2a3b",axis:"#5d6a80",muted:"#8d9ab0",text:"#e7ecf4",card:"#121a27"};
+function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e;}
+const fmt=n=>n.toLocaleString("en-US");
+const REPO="https://github.com/cashubtc/";
+const REL=(r,t)=>REPO+r+"/releases/tag/"+t;
+const PR=n=>"https://github.com/cashubtc/nuts/pull/"+n;
+const NUTF=n=>"https://github.com/cashubtc/nuts/blob/main/"+n+".md";
+
+function linkText(parent,label,href,attrs){
+  const a=el("a",{href:href,target:"_blank",rel:"noopener"},parent);
+  return el("text",attrs,a,label);
+}
+
+/* monthly */
+(function(){
+  const s=document.getElementById("monthly");
+  const m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+  const prs=[162,170,271,269,176,314,471,434,482,319,471], rel=[15,19,29,29,16,15,28,16,17,9,12];
+  const L=50,R=54,T=42,B=34,W=1000,H=400,pw=W-L-R,ph=H-T-B,max=520,rmax=30;
+  const y=v=>T+ph-v/max*ph, yr=v=>T+ph-v/rmax*ph, gw=pw/m.length;
+  [0,130,260,390,520].forEach((v,i)=>{el("line",{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:C.grid},s);
+    el("text",{x:L-10,y:y(v)+4,"text-anchor":"end","font-size":12,fill:C.axis},s,v);
+    el("text",{x:W-R+12,y:y(v)+4,"font-size":12,fill:C.nutshell,opacity:.7},s,[0,7.5,15,22.5,30][i]);});
+  [[2,4],[6,10],[10,11]].forEach(([a,b])=>el("rect",{x:L+a*gw,y:T-6,width:(b-a)*gw,height:ph+6,fill:"#ffffff",opacity:.025,rx:4},s));
+  const bw=gw*.46;
+  m.forEach((lab,i)=>{const x0=L+i*gw;
+    el("rect",{x:x0+gw*.27,y:y(prs[i]),width:bw,height:y(0)-y(prs[i]),fill:C.ts,rx:2},s);
+    el("text",{x:x0+gw*.27+bw/2,y:y(prs[i])-7,"text-anchor":"middle","font-size":12,fill:"#9fcaff","font-weight":600},s,prs[i]);
+    el("text",{x:x0+gw/2,y:H-12,"text-anchor":"middle","font-size":13,fill:C.muted},s,lab);});
+  const pts=rel.map((v,i)=>[L+i*gw+gw/2,yr(v)]);
+  el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:C.nutshell,"stroke-width":2.2,"stroke-linejoin":"round"},s);
+  pts.forEach(p=>el("circle",{cx:p[0],cy:p[1],r:4,fill:C.card,stroke:C.nutshell,"stroke-width":2},s));
+})();
+
+function hbars(id,rows,opts){
+  const s=document.getElementById(id),W=520,L=opts.L||112,R=40,T=8,rh=opts.rh||40,max=opts.max;
+  const x=v=>L+v/max*(W-L-R);
+  rows.forEach((r,i)=>{const y0=T+i*rh;
+    let parent=s;
+    if(r.href){parent=el("a",{href:r.href,target:"_blank",rel:"noopener"},s);}
+    el("text",{x:L-12,y:y0+rh/2+4,"text-anchor":"end","font-size":13,fill:C.text,"font-weight":600},parent,r.label);
+    r.vals.forEach((v,j)=>{const bh=(rh-12)/r.vals.length, yy=y0+4+j*bh;
+      el("rect",{x:L,y:yy,width:Math.max(2,x(v.v)-L),height:bh-2,rx:2,fill:v.c},s);
+      if(v.show!==false)el("text",{x:x(v.v)+6,y:yy+bh/2+3,"font-size":11.5,fill:C.muted},s,v.lab||fmt(v.v));});});
+}
+hbars("repos",[
+  ["cashu-ts",990,C.ts,"cashu-ts"],["cdk",933,C.cdk,"cdk"],["wallet",387,C.wallet,"wallet"],["coco",260,C.coco,"coco"],
+  ["nutshell",234,C.nutshell,"nutshell"],["Numo",215,C.numo,"Numo"],["WooCommerce",111,C.numo,"cashu-for-woocommerce"],["cashu.me",95,C.wallet,"cashu.me"],
+  ["orchard",84,C.coco,"orchard"],["nuts",71,C.nuts,"nuts"],["awesome-cashu",42,C.nutshell,"awesome-cashu"],["BTCNutServer",33,C.cdk,"BTCNutServer"],
+  ["docs",18,C.muted,"docs.cashu.space"],["npubcash",16,C.ts,"npubcash-server"],["cdk-go",15,C.coco,"cdk-go"]
+].map(([l,p,col,slug])=>({label:l,href:REPO+slug,vals:[{v:p,c:col}]})),{max:1040,rh:28});
+
+hbars("relcount",[
+  ["cashu-ts",37,19,C.ts,"cashu-ts"],["cdk",17,18,C.cdk,"cdk"],["orchard",14,0,C.coco,"orchard"],["Numo",11,34,C.numo,"Numo"],
+  ["WooCommerce",11,0,C.numo,"cashu-for-woocommerce"],["coco",9,18,C.coco,"coco"],["wallet",9,0,C.wallet,"wallet"],["nutshell",9,0,C.nutshell,"nutshell"],["BTCNutServer",2,0,C.cdk,"BTCNutServer"]
+].map(([l,st,pre,col,slug])=>{const v=[{v:st,c:col}];if(pre)v.push({v:pre,c:"#2a374c",lab:pre+" RC"});return{label:l,href:REPO+slug,vals:v};}),{max:55,rh:31});
+
+/* timeline */
+(function(){
+  const s=document.getElementById("timeline"),W=1000,L=112,R=26,T=30,lh=52,pw=W-L-R;
+  const doy=d=>{const [mm,dd]=d.split("-").map(Number);return (Date.UTC(2026,mm-1,dd)-Date.UTC(2026,0,1))/864e5;};
+  const span=doy("12-03");
+  const x=d=>L+doy(d)/span*pw;
+  const lanes=[
+    {n:"nutshell",c:C.nutshell,u:"nutshell",r:[["02-13","0.19.0",1],["02-19","0.19.2",0],["03-31","0.20.0",0],["05-31","0.20.1",1],["07-03","0.20.2",0],["07-22","0.20.3",1],["09-16","0.21.0",1],["11-03","0.22.1",1]]},
+    {n:"cdk",c:C.cdk,u:"cdk",r:[["01-11","0.14.3",0],["02-17","0.15.0",1],["02-19","0.15.1",0],["03-31","0.16.0",1],["06-12","0.17.0",1],["06-16","0.17.1",0],["06-29","0.17.2",0],["07-12","0.17.3",0],["08-14","0.17.4",0],["08-15","0.17.5",0],["08-26","0.17.6",0],["09-02","0.18.0",1],["09-16","0.17.7",0],["09-18","0.18.1",0],["10-14","0.18.2",0],["10-29","0.18.3",0],["12-02","0.18.4",1]]},
+    {n:"cashu-ts",c:C.ts,u:"cashu-ts",band:["05-23","12-01","v5.0.0 RC run · rc.1 → rc.15"],r:[["04-14","v4.0.0",1],["05-12","v4.3.0",0],["05-23","v5 rc.1",0],["09-22","v4.11.0",1],["10-20","v4.12.0",1],["10-27","v4.13.0",0],["11-10","v4.13.1",0],["11-25","v4.14.0",1],["12-01","v5 rc.15",0],["12-01","v4.14.1",1]]},
+    {n:"coco",c:C.coco,u:"coco",r:[["05-05","v1.0.0",1],["05-19","v1.0.1",0],["08-17","v2.0.0",1]]},
+    {n:"Numo",c:C.numo,u:"Numo",ann:["03-26","v1.1–v1.4"],r:[["02-23","v1.0",1],["03-03","v1.1",0],["03-13","v1.2",0],["03-26","v1.3",0],["04-17","v1.4",0],["05-02","v1.5",0],["05-25","v1.6",0],["06-11","v1.7",1],["07-20","v1.8",0],["09-21","v1.9",1],["10-15","v1.10-rc1",0],["10-28","rc2",0],["11-13","v1.10",1],["11-26","v1.11-rc1",0],["11-30","rc2",0]]},
+    {n:"wallet",c:C.wallet,u:"wallet",created:"02-27",r:[["07-12","v0.1.0",1],["09-10","v0.3.1",1],["10-01","v1.0.0",1],["11-03","v1.0.2",1]]},
+    {n:"orchard",c:"#7d8aa1",u:"orchard",r:[["07-06","v1.10",1],["07-27","v1.11",0],["09-23","v1.12",1],["11-02","v1.12.1",0]]}
+  ];
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  months.forEach((mo,i)=>{const d=String(i+1).padStart(2,"0")+"-01",xx=x(d);
+    el("line",{x1:xx,x2:xx,y1:T-10,y2:T+lanes.length*lh,stroke:C.grid},s);
+    el("text",{x:xx+4,y:T-16,"font-size":11.5,fill:C.muted},s,mo);});
+  const tx=x("12-03");el("line",{x1:tx,x2:tx,y1:T-10,y2:T+lanes.length*lh,stroke:"#ffffff","stroke-dasharray":"3 4",opacity:.35},s);
+  el("text",{x:tx-4,y:T+lanes.length*lh+16,"text-anchor":"end","font-size":11,fill:C.muted},s,"3 Dec");
+  lanes.forEach((ln,i)=>{const cy=T+i*lh+lh/2;
+    const a=el("a",{href:REPO+ln.u,target:"_blank",rel:"noopener"},s);
+    el("text",{x:L-16,y:cy+4,"text-anchor":"end","font-size":13,"font-weight":700,fill:ln.c},a,ln.n);
+    el("line",{x1:ln.created?x(ln.created):L,x2:W-R,y1:cy,y2:cy,stroke:ln.c,opacity:.28,"stroke-width":2},s);
+    if(ln.created){el("circle",{cx:x(ln.created),cy,r:3,fill:ln.c,opacity:.5},s);
+      el("text",{x:x(ln.created)+6,y:cy+17,"font-size":10.5,fill:C.muted},s,"repo created");}
+    if(ln.band){const [a2,b2,t2]=ln.band;
+      el("rect",{x:x(a2),y:cy-10,width:x(b2)-x(a2),height:20,rx:10,fill:ln.c,opacity:.14},s);
+      el("text",{x:(x(a2)+x(b2))/2,y:cy+24,"text-anchor":"middle","font-size":10.5,fill:"#74bbff"},s,t2);}
+    ln.r.forEach(([d,v,maj],ri)=>{const cx=x(d);
+      el("circle",{cx,cy,r:maj?6.5:3.8,fill:maj?ln.c:C.card,stroke:ln.c,"stroke-width":2},s);
+      if(maj){const prev=ln.r.slice(0,ri).reverse().find(r=>r[2]),crowded=prev&&Math.abs(cx-x(prev[0]))<95;
+        el("text",{x:cx,y:crowded?cy+22:cy-12,"text-anchor":cx>920?"end":"middle","font-size":11,"font-weight":700,fill:C.text},s,v);}
+    });
+    if(ln.ann)el("text",{x:x(ln.ann[0]),y:cy-13,"text-anchor":"middle","font-size":10.5,fill:C.muted},s,ln.ann[1]);
+  });
+})();
+
+/* feature matrix */
+(function(){
+  const A=(t,h)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
+  const S=(t,h)=>h?`<a class="st" href="${h}" target="_blank" rel="noopener">${t}</a>`:`<span class="st">${t}</span>`;
+  const Wt=(t,h)=>h?`<a class="st pend" href="${h}" target="_blank" rel="noopener">${t}</a>`:`<span class="st pend">${t}</span>`;
+  const E=(t,h)=>h?`<a class="st exp" href="${h}" target="_blank" rel="noopener">${t}</a>`:`<span class="st exp">${t}</span>`;
+  const N=`<span class="na">—</span>`;
+  const rows=[
+    [A("Batch minting",NUTF(29)),"NUT-29",S("0.20.1",REL("nutshell","0.20.1")),S("0.16.0",REL("cdk","v0.16.0")),S("v4.0.0",REL("cashu-ts","v4.0.0")),E("coco master · unreleased","https://github.com/cashubtc/coco/pull/594")],
+    [A("P2BK (pay-to-blinded-key)",NUTF(28)),"NUT-28",S("0.20.3",REL("nutshell","0.20.3")),S("0.16.0",REL("cdk","v0.16.0")),S("v3.5.0",REL("cashu-ts","v3.5.0")),N],
+    [A("Bech32m payment requests",NUTF(26)),"NUT-26",S("0.20.1",REL("nutshell","0.20.1")),S("0.15.0",REL("cdk","v0.15.0")),E("v3.3.0 experimental",REL("cashu-ts","v3.3.0")),S("Numo 1.3 · coco v2 (inherited)",REL("Numo","v1.3"))],
+    [A("On-chain mint / melt",NUTF(30)),"NUT-30",Wt("open groundwork","https://github.com/cashubtc/nutshell/pull/1131"),S("0.17.0",REL("cdk","v0.17.0")),E("v4.5.0 experimental",REL("cashu-ts","v4.5.0")),S("coco v2 · Orchard · wallet")],
+    [A("Payment requests",NUTF(18)),"NUT-18",S("0.19.2 · richer 0.22.1",REL("nutshell","0.22.1")),S("0.18.0 richer",REL("cdk","v0.18.0")),S("v4.13.0 end-to-end",REL("cashu-ts","v4.13.0")),S("Numo 1.3 · coco v2 · wallet")],
+    [A("Animated QR",NUTF(16)),"NUT-16",N,S("0.18.0 codec",REL("cdk","v0.18.0")),Wt("open PR","https://github.com/cashubtc/cashu-ts/pull/1309"),Wt("wallet · Numo 1.9 emit only",REL("Numo","v1.9"))],
+    [A("Offline payment UX","https://github.com/cashubtc/Numo/releases/tag/v1.10"),"app-level",N,N,S("DLEQ-preserving sends 4.13.1",REL("cashu-ts","v4.13.1")),Wt("Numo 1.10 · new charges online",REL("Numo","v1.10"))],
+    [A("Nutroot / v3 BLS keysets","https://github.com/cashubtc/nuts/pull/443"),"v3",Wt("PoC only"),Wt("open PR stack","https://github.com/cashubtc/cdk/pull/2194"),E("v5 rc.15 experimental",REL("cashu-ts","v5.0.0-rc.15")),Wt("coco v2 excludes v3",REL("coco","v2.0.0"))]
+  ];
+  document.getElementById("matrix").innerHTML=rows.map(r=>`<tr><td class="f"><b>${r[0]}</b><span>${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join("");
+})();
+
+/* donuts */
+(function(){
+  const s=document.getElementById("donuts");
+  function donut(cx,cy,data,total,sub){
+    const r=74,sw=24;let a=-Math.PI/2;
+    el("circle",{cx,cy,r,fill:"none",stroke:"#1a2434","stroke-width":sw},s);
+    data.forEach(d=>{const frac=d.v/total,a2=a+frac*2*Math.PI,large=frac>.5?1:0,g=.012;
+      el("path",{d:`M${cx+r*Math.cos(a+g)} ${cy+r*Math.sin(a+g)} A${r} ${r} 0 ${large} 1 ${cx+r*Math.cos(a2-g)} ${cy+r*Math.sin(a2-g)}`,fill:"none",stroke:d.c,"stroke-width":sw},s);
+      if(frac>.2){const mid=(a+a2)/2;el("text",{x:cx+(r+28)*Math.cos(mid),y:cy+(r+28)*Math.sin(mid)+4,"text-anchor":"middle","font-size":12.5,"font-weight":700,fill:d.c},s,(frac*100).toFixed(0)+"%");}
+      a=a2;});
+    el("text",{x:cx,y:cy+2,"text-anchor":"middle","font-size":32,"font-weight":800,fill:C.text},s,total);
+    el("text",{x:cx,y:cy+21,"text-anchor":"middle","font-size":12,fill:C.muted},s,sub);
+  }
+  donut(220,125,[{n:"Nutshell",v:25,c:C.nutshell},{n:"cdk-mintd",v:16,c:C.cdk},{n:"LekMint",v:1,c:"#7d8aa1"},{n:"Unknown",v:1,c:"#59667b"}],43,"Live Mints");
+})();
+
+/* mint trend */
+(function(){
+  const s=document.getElementById("minttrend"),W=660,H=280,L=40,R=130,T=22,B=34,pw=W-L-R,ph=H-T-B,max=60;
+  const dates=[["08-31","31 Aug"],["09-08","8 Sep"],["09-15","15 Sep"],["09-28","28 Sep"],["10-25","25 Oct"],["11-02","2 Nov"],["11-03",""],["11-04",""],["11-05",""],["11-06",""],["11-07",""],["11-08",""],["11-09",""],["11-10",""],["11-11",""],["11-12",""],["11-13",""],["11-14",""],["11-15",""],["11-16","16 Nov"],["11-17",""],["11-18",""],["11-19",""],["11-20",""],["11-21",""],["11-22",""],["11-23",""],["11-24",""],["11-25",""],["11-26",""],["11-27",""],["11-28",""],["11-29",""],["11-30",""],["12-01",""],["12-02",""],["12-03","3 Dec"]];
+  const doy=d=>{const [mm,dd]=d.split("-").map(Number);return (Date.UTC(2026,mm-1,dd)-Date.UTC(2026,7,31))/864e5;};
+  const span=doy("12-03"),x=d=>L+doy(d)/span*pw,y=v=>T+ph-v/max*ph;
+  [0,15,30,45,60].forEach(v=>{el("line",{x1:L,x2:L+pw,y1:y(v),y2:y(v),stroke:C.grid},s);el("text",{x:L-8,y:y(v)+4,"text-anchor":"end","font-size":11,fill:C.axis},s,v);});
+  dates.forEach(([d,l])=>{if(l)el("text",{x:x(d),y:H-10,"text-anchor":"middle","font-size":10.5,fill:C.muted},s,l);});
+  const series=[
+    {n:"Nutshell",c:C.nutshell,v:[39,35,34,29,26,25,26,27,26,27,26,26,26,25,27,26,24,26,25,28,28,28,29,25,28,29,29,29,29,28,27,27,27,27,27,27,27],note:"25 non-test"},
+    {n:"cdk-mintd",c:C.cdk,v:[14,16,16,15,17,18,18,18,18,18,18,18,18,18,18,17,17,18,18,18,18,18,18,17,19,19,19,19,18,18,18,19,20,19,20,20,19],note:"16 non-test"},
+    {n:"Online (all)",c:"#8d9ab0",v:[54,52,51,45,44,44,45,46,45,46,45,45,45,44,46,44,42,45,44,47,47,47,48,43,48,49,50,50,49,48,47,48,49,48,49,49,48],dash:"5 5",note:"43 non-test"},
+    {n:"Unknown",c:"#59667b",v:[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1],note:"Hashu"}
+  ];
+  series.forEach(sr=>{
+    const pts=sr.v.map((v,i)=>[x(dates[i][0]),y(v)]);
+    sr.pts=pts;
+    if(sr.n==="cdk-mintd"){el("path",{d:`M${pts[0][0]} ${y(0)} `+pts.map(p=>`L${p[0]} ${p[1]}`).join(" ")+` L${pts.at(-1)[0]} ${y(0)} Z`,fill:C.cdk,opacity:.1},s);}
+    el("polyline",{points:pts.map(p=>p.join(",")).join(" "),fill:"none",stroke:sr.c,"stroke-width":2.5,"stroke-dasharray":sr.dash||"none","stroke-linejoin":"round"},s);
+    pts.forEach((p,i)=>{const hollow=i===0;el("circle",{cx:p[0],cy:p[1],r:3.5,fill:hollow?C.card:sr.c,stroke:sr.c,"stroke-width":1.8},s);});
+  });
+  const halo={"paint-order":"stroke",stroke:"#0a0e16","stroke-width":4,"stroke-linejoin":"round"};
+  const lab=(sr,dy,sdy)=>{const last=sr.pts.at(-1),val=sr.v.at(-1);
+    el("text",Object.assign({x:last[0]+12,y:last[1]+dy,"font-size":12,"font-weight":700,fill:sr.c},halo),s,sr.n+" "+val);
+    el("text",Object.assign({x:last[0]+12,y:last[1]+sdy,"font-size":10.5,fill:C.muted},halo),s,sr.note);
+  };
+  lab(series[2],4,20);   /* Online */
+  lab(series[0],-12,6);  /* Nutshell */
+  lab(series[1],4,20);   /* cdk */
+})();
+
+/* slide machinery */
+const slides=[...document.querySelectorAll(".slide")];
+slides.forEach((s,i)=>{
+  const f=document.createElement("div");f.className="foot";
+  f.innerHTML=`<span>State of Cashu · 1 Jan – 3 Dec 2026</span><span>${i+1} / ${slides.length}</span>`;
+  s.appendChild(f);
+});
+function fit(){
+  const s=Math.min(innerWidth/1280,innerHeight/720);
+  document.documentElement.style.setProperty("--s",s);
+}
+addEventListener("resize",fit);fit();
+let cur=-1;
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.classList.toggle("active",j===cur));
+  history.replaceState(null,"","#slide-"+(cur+1));
+}
+function step(d){show(cur+d)}
+function fromHash(){
+  const m=location.hash.match(/^#slide-(\d+)$/);
+  return m?Math.min(slides.length-1,Math.max(0,+m[1]-1)):0;
+}
+addEventListener("hashchange",()=>show(fromHash()));
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"||e.key==="PageDown"||e.key===" "){e.preventDefault();step(1)}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();step(-1)}
+  else if(e.key==="Home"){e.preventDefault();show(0)}
+  else if(e.key==="End"){e.preventDefault();show(slides.length-1)}
+  else if(e.key==="f"||e.key==="F"){
+    if(document.fullscreenElement)document.exitFullscreen();
+    else document.documentElement.requestFullscreen();
+  }
+});
+document.addEventListener("click",e=>{
+  if(e.target.closest("a"))return;
+  step(e.clientX<innerWidth/2?-1:1);
+});
+show(fromHash());
+</script>
+</body>
+</html>
